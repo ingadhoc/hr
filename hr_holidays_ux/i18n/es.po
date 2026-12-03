@@ -23,6 +23,16 @@ msgstr ""
 "X-Generator: Weblate 5.10.4\n"
 
 #. module: hr_holidays_ux
+#. odoo-python
+#: code:addons/hr_holidays_ux/models/res_users.py:0
+msgid ""
+"A portal user cannot approve time off. Set another time off approver on: "
+"%(employees)s"
+msgstr ""
+"Un usuario portal no puede aprobar ausencias. Asigne otro aprobador de "
+"ausencias a: %(employees)s"
+
+#. module: hr_holidays_ux
 #: model_terms:ir.ui.view,arch_db:hr_holidays_ux.hr_leave_view_form_ux
 msgid "Approve"
 msgstr "Aprobar"
@@ -115,3 +125,8 @@ msgstr ""
 #: model:ir.model,name:hr_holidays_ux.model_hr_leave_type
 msgid "Time Off Type"
 msgstr "Tipo de ausencia"
+
+#. module: hr_holidays_ux
+#: model:ir.model,name:hr_holidays_ux.model_res_users
+msgid "User"
+msgstr "Usuario"
