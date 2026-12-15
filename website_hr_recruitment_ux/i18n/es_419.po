@@ -33,6 +33,12 @@ msgstr ""
 
 #. module: website_hr_recruitment_ux
 #. odoo-python
+#: code:addons/website_hr_recruitment_ux/models/hr_applicant.py:0
+msgid "We already received your application for this job offer."
+msgstr "Ya recibimos su postulación para esta oferta de trabajo."
+
+#. module: website_hr_recruitment_ux
+#. odoo-python
 #: code:addons/website_hr_recruitment_ux/controllers/main.py:0
 msgid ""
 "We found a recent application with a similar name, email, phone "
