@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 20:27+0000\n"
-"PO-Revision-Date: 2026-09-22 20:27+0000\n"
+"POT-Creation-Date: 2026-12-15 18:55+0000\n"
+"PO-Revision-Date: 2026-12-15 18:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,9 +23,35 @@ msgid ""
 msgstr ""
 
 #. module: website_hr_recruitment_ux
+#: model:ir.model,name:website_hr_recruitment_ux.model_hr_applicant
+msgid "Applicant"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#: model:ir.model,website_form_label:website_hr_recruitment_ux.model_hr_applicant
+msgid "Apply for a Job"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#: model:ir.model.fields,field_description:website_hr_recruitment_ux.field_hr_applicant__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#: model:ir.model.fields,field_description:website_hr_recruitment_ux.field_hr_applicant__id
+msgid "ID"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
 #. odoo-javascript
 #: code:addons/website_hr_recruitment_ux/static/src/interactions/hr_recruitment_form.js:0
 msgid "Please enter a valid phone number."
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#. odoo-python
+#: code:addons/website_hr_recruitment_ux/models/hr_applicant.py:0
+msgid "We already received your application for this job offer."
 msgstr ""
 
 #. module: website_hr_recruitment_ux
