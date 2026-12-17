@@ -18,6 +18,7 @@ This module:
 
 #. Splits time off records by month.
 #. Adds a pre-approved stage for time off requests that require attachments. This allows managers to fully approve the time off once the employee uploads the required document.
+#. When the time off approver or the manager of an employee changes, the approval activities of their pending time off and allocation requests move to whoever has to approve them now.
 
 
 
