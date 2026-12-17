@@ -2,7 +2,7 @@ from datetime import datetime, time, timedelta
 
 from odoo import fields
 from odoo.addons.hr_timesheet.tests.test_timesheet import TestCommonTimesheet
-from odoo.tests import Form, freeze_time, tagged
+from odoo.tests import Form, freeze_time, new_test_user, tagged
 from odoo.tools.safe_eval import safe_eval
 
 
@@ -166,3 +166,38 @@ class TestHrTimesheetAttendanceUx(TestCommonTimesheet):
         own = Report.with_user(self.user_employee).search([])
         self.assertEqual(own.employee_id, self.empl_employee)
         self.assertAlmostEqual(sum(own.mapped("total_attendance")), 8.0)
+
+    def test_user_without_attendance_access_gets_own_suggestion(self):
+        # Like a portal backend timesheet user: reads timesheets but not attendances.
+        group = self.env["res.groups"].create({"name": "Timesheets without attendances"})
+        for model in ("account.analytic.line", "hr.employee.public"):
+            self.env["ir.access"].create(
+                {
+                    "name": "Timesheets without attendances",
+                    "model_id": self.env["ir.model"]._get_id(model),
+                    "group_id": group.id,
+                    "operation": "r",
+                }
+            )
+        user = new_test_user(self.env, login="portal_timesheet_user", groups="base.group_portal")
+        user.group_ids |= group
+        employee = self.env["hr.employee"].create({"name": "Portal employee", "user_id": user.id})
+        for attendee in employee | self.empl_employee:
+            self.env["hr.attendance"].create(
+                {
+                    "employee_id": attendee.id,
+                    "check_in": datetime.combine(self.day, time(9)),
+                    "check_out": datetime.combine(self.day, time(17)),
+                }
+            )
+        Line = self.env["account.analytic.line"].with_user(user).with_context(tz="UTC")
+        self.assertFalse(Line.env["hr.attendance"].has_access("read"))
+
+        line = Line.new({"date": self.day, "employee_id": employee.id})
+        line.onchange_compute_hours()
+        self.assertAlmostEqual(line.unit_amount, 8.0)
+
+        with self.subTest("no suggestion from the attendances of another employee"):
+            line = Line.new({"date": self.day, "employee_id": self.empl_employee.id})
+            line.onchange_compute_hours()
+            self.assertEqual(line.unit_amount, 0.0)

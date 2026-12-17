@@ -22,6 +22,12 @@ class AccountAnalyticLine(models.Model):
     def onchange_compute_hours(self):
         user_employee = self.default_get(["employee_id", "user_id"]).get("employee_id")
         hr_attendance = self.env["hr.attendance"]
+        # Users who cannot read attendances (portal backend timesheet users) only get the
+        # suggestion for their own employee.
+        own_employee_only = not hr_attendance.has_access("read")
+        if own_employee_only:
+            hr_attendance = hr_attendance.sudo()
+        own_employee_ids = self.env.user.sudo().employee_ids.ids
         now = fields.Datetime.now()
         # Undertime rules create attendances for missing hours, not worked time. Timesheet users
         # cannot read time rules, and archived rules keep their attendances.
@@ -34,6 +40,8 @@ class AccountAnalyticLine(models.Model):
         for rec in self:
             end = rec.date + timedelta(hours=23, minutes=59, seconds=59)
             employee_id = rec.employee_id.id or user_employee
+            if own_employee_only and employee_id not in own_employee_ids:
+                continue
             attendances = hr_attendance.search(
                 [
                     ("employee_id", "=", employee_id),
