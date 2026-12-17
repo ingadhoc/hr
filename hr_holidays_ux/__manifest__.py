@@ -19,7 +19,7 @@
 ##############################################################################
 {
     "name": "Holidays UX",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Human Resources",
     "sequence": 14,
     "summary": "Split time off records by month",
@@ -31,12 +31,13 @@
         "hr_holidays",
     ],
     "data": [
+        "views/res_config_settings_views.xml",
         "data/ir_actions_server.xml",
         "views/hr_leave_type_views.xml",
         "views/hr_leave_views.xml",
     ],
     "demo": [],
     "installable": True,
-    "auto_install": False,
+    "auto_install": True,
     "application": False,
 }

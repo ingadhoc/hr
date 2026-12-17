@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr_holidays_ux</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <app name="hr" position="inside">
+                <block title="Time Off" name="hr_holidays_ux_setting_container">
+                    <setting help="Time off requests that span several months are saved as one time off per month">
+                        <field name="leave_split_by_month"/>
+                    </setting>
+                </block>
+            </app>
+        </field>
+    </record>
+</odoo>
