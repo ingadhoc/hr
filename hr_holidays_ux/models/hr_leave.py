@@ -64,7 +64,8 @@ class HrLeave(models.Model):
             date_to = vals.get("request_date_to")
 
             # if the leave spans multiple months, split it into separate records
-            if date_from and date_to and self._should_split_leave(date_from, date_to):
+            employee = self.env["hr.employee"].browse(vals.get("employee_id"))
+            if date_from and date_to and self._should_split_leave(date_from, date_to, employee):
                 # convert to datetime objects for split_days method
                 date_from = self._convert_date_to_datetime(date_from)
                 date_to = self._convert_date_to_datetime(date_to)
@@ -102,8 +103,11 @@ class HrLeave(models.Model):
             return date.date()
         return date
 
-    def _should_split_leave(self, date_from, date_to):
+    def _should_split_leave(self, date_from, date_to, employee):
         """Check if leave period needs to be split across months."""
+        company = employee.sudo().company_id or self.env.company
+        if not company.leave_split_by_month:
+            return False
         # convert to date objects for month comparison
         date_from = self._convert_to_date(date_from)
         date_to = self._convert_to_date(date_to)
@@ -138,7 +142,7 @@ class HrLeave(models.Model):
             final_date_to = date_to or record.request_date_to
 
             # check if this record needs to be split
-            if self._should_split_leave(final_date_from, final_date_to):
+            if self._should_split_leave(final_date_from, final_date_to, record.employee_id):
                 # convert dates for split_days method (needs datetime objects)
                 final_date_from = self._convert_date_to_datetime(final_date_from)
                 final_date_to = self._convert_date_to_datetime(final_date_to)
