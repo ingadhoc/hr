@@ -19,6 +19,7 @@ This module:
 #. Splits time off records by month: a request that spans several months is saved as one time off per month, both when it is created and when its dates are changed.
 #. Adds a Pre-Approved stage for time off types that expect a supporting document. When a manager approves a request that has no document yet, it goes to Pre-Approved; once the employee uploads the document, the manager approves it for good.
 #. Adds a Pre-Approved filter to the time off search view.
+#. When the time off approver, the manager or the HR responsible of an employee changes, the approval activities of their pending time off and allocation requests move to whoever has to approve them now.
 
 Installation
 ============

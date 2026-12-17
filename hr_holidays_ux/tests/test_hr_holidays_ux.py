@@ -11,6 +11,7 @@ class TestHrHolidaysUx(TestHrHolidaysCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.employee_emp.company_id.leave_split_by_month = True
         cls.no_alloc_type = cls.env["hr.work.entry.type"].create(
             {
                 "name": "UX No Allocation",
@@ -70,6 +71,11 @@ class TestHrHolidaysUx(TestHrHolidaysCommon):
             [(leave.request_date_from, leave.request_date_to) for leave in self._employee_leaves()],
             [(date(2027, 1, 25), date(2027, 1, 31)), (date(2027, 2, 1), date(2027, 2, 3))],
         )
+
+    def test_create_not_split_with_setting_off(self):
+        self.employee_emp.company_id.leave_split_by_month = False
+        self._create_leave(date(2027, 1, 25), date(2027, 2, 3))
+        self.assertEqual(len(self._employee_leaves()), 1)
 
     def test_create_same_month_not_split(self):
         self._create_leave(date(2027, 1, 18), date(2027, 1, 22))
