@@ -6,8 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
+<<<<<<< 4e9a81692135e599fb12423e18ccae2e0d3ada0c
 "POT-Creation-Date: 2026-11-13 17:09+0000\n"
 "PO-Revision-Date: 2026-11-13 17:09+0000\n"
+||||||| e501c6f0308f76420043d7e4d0748b3423ff7c23
+"POT-Creation-Date: 2026-09-22 20:27+0000\n"
+"PO-Revision-Date: 2026-09-22 20:27+0000\n"
+=======
+"POT-Creation-Date: 2026-12-15 18:55+0000\n"
+"PO-Revision-Date: 2026-12-15 18:55+0000\n"
+>>>>>>> 43606ff737fbb8f1c1497924829281d313de4905
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,12 +29,68 @@ msgid "Fixes on the public job application form"
 msgstr ""
 
 #. module: website_hr_recruitment_ux
+#: model:ir.model,name:website_hr_recruitment_ux.model_hr_applicant
+msgid "Applicant"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#: model:ir.model,website_form_label:website_hr_recruitment_ux.model_hr_applicant
+msgid "Apply for a Job"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#: model:ir.model.fields,field_description:website_hr_recruitment_ux.field_hr_applicant__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#: model:ir.model.fields,field_description:website_hr_recruitment_ux.field_hr_applicant__id
+msgid "ID"
+msgstr ""
+
+#. module: website_hr_recruitment_ux
 #. odoo-javascript
 #: code:addons/website_hr_recruitment_ux/static/src/interactions/hr_recruitment_form.js:0
 msgid "Please enter a valid phone number."
 msgstr ""
 
 #. module: website_hr_recruitment_ux
+<<<<<<< 4e9a81692135e599fb12423e18ccae2e0d3ada0c
 #: model:ir.module.module,shortdesc:base.module_website_hr_recruitment_ux
 msgid "Website HR Recruitment UX"
+||||||| e501c6f0308f76420043d7e4d0748b3423ff7c23
+#. odoo-python
+#: code:addons/website_hr_recruitment_ux/controllers/main.py:0
+msgid ""
+"We found a recent application with a similar name, email, phone number. You "
+"can continue if it's not a mistake."
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#. odoo-python
+#: code:addons/website_hr_recruitment_ux/controllers/main.py:0
+msgid ""
+"We've found a previous closed application in our system within the last 6 "
+"months. Please consider before applying in order not to duplicate efforts."
+=======
+#. odoo-python
+#: code:addons/website_hr_recruitment_ux/models/hr_applicant.py:0
+msgid "We already received your application for this job offer."
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#. odoo-python
+#: code:addons/website_hr_recruitment_ux/controllers/main.py:0
+msgid ""
+"We found a recent application with a similar name, email, phone number. You "
+"can continue if it's not a mistake."
+msgstr ""
+
+#. module: website_hr_recruitment_ux
+#. odoo-python
+#: code:addons/website_hr_recruitment_ux/controllers/main.py:0
+msgid ""
+"We've found a previous closed application in our system within the last 6 "
+"months. Please consider before applying in order not to duplicate efforts."
+>>>>>>> 43606ff737fbb8f1c1497924829281d313de4905
 msgstr ""
