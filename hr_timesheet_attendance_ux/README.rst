@@ -22,7 +22,8 @@ Attendance Timesheet UX
    attendances count up to now; refused ones and the ones that undertime rules
    create for missing hours are left out), minus the break, minus the time
    already logged that day. Timesheets from time off requests are not counted
-   as already logged.
+   as already logged. Users who cannot read attendances, like portal backend
+   users with timesheets, get the suggestion only for their own employee.
 #. The task selector of a timesheet does not offer tasks in a folded stage or
    template tasks.
 
